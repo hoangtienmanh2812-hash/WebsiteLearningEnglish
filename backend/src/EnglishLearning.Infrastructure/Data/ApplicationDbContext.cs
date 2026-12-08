@@ -20,6 +20,8 @@ namespace EnglishLearning.Infrastructure.Data
         public DbSet<SystemLog> SystemLogs { get; set; }
         public DbSet<ChatConversation> ChatConversations { get; set; }
         public DbSet<ChatMessage> ChatMessages { get; set; }
+        public DbSet<Course> Courses { get; set; }
+        public DbSet<CourseLesson> CourseLessons { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -121,6 +123,36 @@ namespace EnglishLearning.Infrastructure.Data
                 entity.HasOne(message => message.Conversation)
                     .WithMany(conversation => conversation.Messages)
                     .HasForeignKey(message => message.ConversationId)
+                    .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<Course>(entity =>
+            {
+                entity.HasKey(course => course.Id);
+                entity.Property(course => course.Title).IsRequired().HasMaxLength(255);
+                entity.Property(course => course.Description).HasColumnType("nvarchar(max)");
+                entity.Property(course => course.ThumbnailUrl).IsRequired().HasMaxLength(500);
+                entity.Property(course => course.Level).IsRequired().HasMaxLength(50);
+                entity.Property(course => course.IsActive).IsRequired();
+                entity.Property(course => course.CreatedAt).IsRequired();
+                entity.HasIndex(course => course.Level);
+                entity.HasIndex(course => course.IsActive);
+                entity.HasIndex(course => course.Title);
+            });
+
+            modelBuilder.Entity<CourseLesson>(entity =>
+            {
+                entity.HasKey(lesson => lesson.Id);
+                entity.Property(lesson => lesson.Title).IsRequired().HasMaxLength(255);
+                entity.Property(lesson => lesson.Description).HasColumnType("nvarchar(max)");
+                entity.Property(lesson => lesson.VideoUrl).IsRequired().HasMaxLength(500);
+                entity.Property(lesson => lesson.Duration).IsRequired();
+                entity.Property(lesson => lesson.OrderIndex).IsRequired();
+                entity.Property(lesson => lesson.IsActive).IsRequired();
+                entity.HasIndex(lesson => new { lesson.CourseId, lesson.OrderIndex });
+                entity.HasOne(lesson => lesson.Course)
+                    .WithMany(course => course.Lessons)
+                    .HasForeignKey(lesson => lesson.CourseId)
                     .OnDelete(DeleteBehavior.Cascade);
             });
         }

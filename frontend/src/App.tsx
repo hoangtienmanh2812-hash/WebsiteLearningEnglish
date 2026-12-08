@@ -12,6 +12,11 @@ import AdminLessonsPage from './features/admin/AdminLessonsPage';
 import AdminUsersPage from './features/admin/AdminUsersPage';
 import AdminSystemPage from './features/admin/AdminSystemPage';
 import AccountPage from './features/account/AccountPage';
+import AdminCoursesPage from './features/admin/AdminCoursesPage';
+import AdminCourseLessonsPage from './features/admin/AdminCourseLessonsPage';
+import CourseListPage from './features/courses/CourseListPage';
+import CourseDetailPage from './features/courses/CourseDetailPage';
+import CourseVideoPage from './features/courses/CourseVideoPage';
 
 import { DailyTasks } from './features/tasks/DailyTasks';
 import { Leaderboard } from './features/leaderboard/leaderboard';
@@ -35,10 +40,15 @@ function App() {
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/tests" element={<TestsPage />} />
             <Route path="/account" element={<AccountPage />} />
+              <Route path="/courses" element={<CourseListPage />} />
+              <Route path="/courses/:courseId" element={<CourseDetailPage />} />
+              <Route path="/courses/:courseId/lessons/:lessonId" element={<CourseVideoPage />} />
             <Route element={<AdminRoute />}>
               <Route path="/admin/lessons" element={<AdminLessonsPage />} />
               <Route path="/admin/users" element={<AdminUsersPage />} />
               <Route path="/admin/system" element={<AdminSystemPage />} />
+              <Route path="/admin/courses" element={<AdminCoursesPage />} />
+              <Route path="/admin/courses/:courseId/lessons" element={<AdminCourseLessonsPage />} />
             </Route>
           </Route>
           

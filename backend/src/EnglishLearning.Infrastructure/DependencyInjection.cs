@@ -1,6 +1,8 @@
 using EnglishLearning.Application.Features.Auth.Interfaces;
 using EnglishLearning.Application.Features.Auth.Services;
 using EnglishLearning.Application.Features.Admin.Interfaces;
+using EnglishLearning.Application.Features.Courses.Interfaces;
+using EnglishLearning.Application.Features.Courses.Services;
 using EnglishLearning.Application.Interfaces;
 using EnglishLearning.Infrastructure.Authentication;
 using EnglishLearning.Infrastructure.Data;
@@ -30,6 +32,10 @@ namespace EnglishLearning.Infrastructure
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IAuthService, AuthService>();
             services.AddScoped<ISystemSettingsService, SystemSettingsService>();
+            services.AddScoped<ICourseRepository, CourseRepository>();
+            services.AddScoped<ICourseLessonRepository, CourseLessonRepository>();
+            services.AddScoped<ICourseService, CourseService>();
+            services.AddScoped<ICourseLessonService, CourseLessonService>();
             services.AddSingleton<IJwtProvider, JwtProvider>();
             // Gg drive
             services.AddScoped<GoogleDriveService>();

@@ -44,6 +44,14 @@ export default function Navbar() {
             </svg>
             Bài học & Test
           </NavLink>
+          <NavLink className="navbar__link" to="/courses">
+            Khóa học
+          </NavLink>
+          {isAdmin() && (
+            <NavLink className="navbar__link" to="/admin/courses">
+              Quản lý khóa học
+            </NavLink>
+          )}
           {isAdmin() && (
             <NavLink className="navbar__link" to="/admin/lessons">
               <svg className="navbar__link-icon" viewBox="0 0 24 24" aria-hidden="true">
