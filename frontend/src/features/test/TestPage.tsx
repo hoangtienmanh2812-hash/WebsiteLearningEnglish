@@ -1,7 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getAuthToken } from '../auth/authStorage';
 import { SkeletonBlock } from '../../components/common/Skeleton';
+import SoundToggle from '../../components/common/SoundToggle';
+import { playCorrectSound, playWrongSound, prepareAudio } from '../../services/audioService';
+import { getAccuracyPercentage, hasPassedAttempt } from '../../services/lessonPassCriteria';
 import './TestPage.css';
 
 interface Question {
@@ -36,6 +39,7 @@ export default function TestPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [xpEarned, setXpEarned] = useState(0);
   const [xpError, setXpError] = useState<string | null>(null);
+  const resultSoundPlayed = useRef(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -48,6 +52,7 @@ export default function TestPage() {
         setIsSubmitting(false);
         setXpEarned(0);
         setXpError(null);
+        resultSoundPlayed.current = false;
         setUserAnswers({});
         setCurrentQuestion(0);
         setTimeLeft(40 * 60);
@@ -91,15 +96,29 @@ export default function TestPage() {
   const score = questions.reduce((total, question, index) => (
     userAnswers[index] === question['correct-ans'] ? total + 1 : total
   ), 0);
+  const hasPassed = hasPassedAttempt(score, questions.length);
 
   const selectAnswer = (questionIndex: number, answer: string) => {
     if (submitted || isSubmitting || timeLeft === 0) return;
+    prepareAudio();
     setUserAnswers((previous) => ({ ...previous, [questionIndex]: answer }));
   };
 
   const submitTest = async () => {
     setIsSubmitting(true);
     setXpError(null);
+    if (!resultSoundPlayed.current && answeredCount > 0) {
+      resultSoundPlayed.current = true;
+      const allAnsweredCorrectly = Object.entries(userAnswers).every(
+        ([index, answer]) => answer === questions[Number(index)]['correct-ans'],
+      );
+      if (allAnsweredCorrectly) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+    }
+
     const token = getAuthToken();
     if (!token) {
       setXpError('Đăng nhập lại để nhận EXP cho câu trả lời đúng.');
@@ -137,6 +156,17 @@ export default function TestPage() {
     }
     setSubmitted(true);
     setIsSubmitting(false);
+  };
+
+  const restartTest = () => {
+    setCurrentQuestion(0);
+    setUserAnswers({});
+    setTimeLeft(40 * 60);
+    setSubmitted(false);
+    setIsSubmitting(false);
+    setXpEarned(0);
+    setXpError(null);
+    resultSoundPlayed.current = false;
   };
 
   useEffect(() => {
@@ -196,12 +226,22 @@ export default function TestPage() {
   }
 
   if (submitted || timeLeft === 0) {
+    const wrongAnswers = questions.length - score;
+    const accuracy = getAccuracyPercentage(score, questions.length);
+
     return (
       <main className="test-page-container test-state">
-        <h1>{timeLeft === 0 ? 'Đã hết giờ' : 'Đã nộp bài'}</h1>
-        <p>Bạn trả lời đúng <strong>{score}/{questions.length}</strong> câu.</p>
+        <h1>{hasPassed ? 'Đạt yêu cầu' : 'Chưa đạt yêu cầu'}</h1>
+        <p>Số câu đúng: <strong>{score}/{questions.length}</strong></p>
+        <p>Số câu sai: <strong>{wrongAnswers}</strong></p>
+        <p>Tỷ lệ chính xác: <strong>{accuracy}%</strong></p>
         <p>EXP nhận được trong lượt này: <strong>{xpEarned}</strong></p>
         {xpError && <p role="alert">{xpError}</p>}
+        {!hasPassed && (
+          <button type="button" className="test-button" onClick={restartTest}>
+            Làm lại bài
+          </button>
+        )}
         <button type="button" className="test-button" onClick={() => navigate('/dashboard')}>
           Quay lại lộ trình
         </button>
@@ -219,8 +259,11 @@ export default function TestPage() {
           <p className="test-eyebrow">BÀI HỌC & KIỂM TRA</p>
           <h1>{testData.name || `Bài ${id ?? 1}`}</h1>
         </div>
-        <div className="test-timer" aria-label={`Thời gian còn lại: ${formatTime(timeLeft)}`}>
-          Còn lại: <strong>{formatTime(timeLeft)}</strong>
+        <div className="test-header-actions">
+          <SoundToggle />
+          <div className="test-timer" aria-label={`Thời gian còn lại: ${formatTime(timeLeft)}`}>
+            Còn lại: <strong>{formatTime(timeLeft)}</strong>
+          </div>
         </div>
       </header>
 

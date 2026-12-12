@@ -1,6 +1,8 @@
 using EnglishLearning.Application.Features.Chatbot.Interfaces;
+using EnglishLearning.Application.Features.Wordle.Interfaces;
 using EnglishLearning.Infrastructure;
 using EnglishLearning.Infrastructure.Chatbot;
+using EnglishLearning.Infrastructure.Wordle;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -35,6 +37,12 @@ builder.Services.AddHttpClient();
 
 // Khởi tạo các services từ Infrastructure (EF Core, Database...)
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddHttpClient(DatamuseWordDictionaryService.HttpClientName, client =>
+{
+    client.BaseAddress = new Uri("https://api.datamuse.com/");
+    client.Timeout = TimeSpan.FromSeconds(5);
+});
+builder.Services.AddSingleton<IWordDictionaryService, DatamuseWordDictionaryService>();
 builder.Services.AddHttpClient<IChatbotService, GeminiChatbotService>(client =>
 {
     client.Timeout = TimeSpan.FromSeconds(60);

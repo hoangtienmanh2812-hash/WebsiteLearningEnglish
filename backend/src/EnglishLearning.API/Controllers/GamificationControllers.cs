@@ -33,22 +33,42 @@ namespace EnglishLearning.API.Controllers
             _systemSettingsService = systemSettingsService;
         }
 
-        // 1. API ĐỌC TỪ VỰNG TỪ FILE JSON CỦA NGÀY HỌC
-        [HttpGet("daily-vocab-json/{userId}/{dayNumber}")]
-        public async Task<IActionResult> GetDailyVocabFromJson(Guid userId, int dayNumber)
+        // 1. API ĐỌC GÓI TỪ VỰNG THEO NGÀY TẠO TÀI KHOẢN
+        [Authorize]
+        [HttpGet("daily-vocab-json/{userId}")]
+        public async Task<IActionResult> GetDailyVocabFromJson(Guid userId, CancellationToken cancellationToken)
         {
-            var pack = await _context.DailyVocabPacks
-                .FirstOrDefaultAsync(p => p.DayNumber == dayNumber);
-
-            if (pack == null)
+            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            if (!Guid.TryParse(userIdValue, out var authenticatedUserId) || authenticatedUserId != userId)
             {
-                return NotFound(new { message = $"Chưa có gói từ vựng cho Ngày {dayNumber}" });
+                return Forbid();
             }
+
+            var user = await _context.Users
+                .AsNoTracking()
+                .SingleOrDefaultAsync(candidate => candidate.Id == authenticatedUserId, cancellationToken);
+            if (user is null)
+            {
+                return NotFound(new { message = "Không tìm thấy người dùng." });
+            }
+
+            var packs = await _context.DailyVocabPacks
+                .AsNoTracking()
+                .OrderBy(pack => pack.DayNumber)
+                .ToListAsync(cancellationToken);
+            if (packs.Count == 0)
+            {
+                return NotFound(new { message = "Chưa có gói từ vựng nào được cấu hình." });
+            }
+
+            var today = DateTime.UtcNow.Date;
+            var dayNumber = GetDailySequenceNumber(user.CreatedAt, today);
+            var pack = packs[(dayNumber - 1) % packs.Count];
 
             try
             {
                 var client = _httpClientFactory.CreateClient();
-                var jsonString = await client.GetStringAsync(pack.JsonUrl);
+                var jsonString = await client.GetStringAsync(pack.JsonUrl, cancellationToken);
 
                 var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
                 var vocabList = JsonSerializer.Deserialize<List<object>>(jsonString, options);
@@ -56,11 +76,12 @@ namespace EnglishLearning.API.Controllers
                 var learnedIds = await _context.UserLearnedVocabs
                     .Where(uv => uv.UserId == userId && uv.DayNumber == dayNumber)
                     .Select(uv => uv.VocabId)
-                    .ToListAsync();
+                    .ToListAsync(cancellationToken);
 
                 return Ok(new
                 {
-                    dayNumber = pack.DayNumber,
+                    dayNumber,
+                    packDayNumber = pack.DayNumber,
                     title = pack.Title,
                     learnedVocabIds = learnedIds,
                     vocabularies = vocabList,
@@ -92,6 +113,16 @@ namespace EnglishLearning.API.Controllers
             }
 
             var today = DateTime.UtcNow.Date;
+            var user = await _context.Users.FindAsync(new object?[] { authenticatedUserId }, cancellationToken);
+            if (user is null)
+            {
+                return NotFound(new { message = "Không tìm thấy người dùng." });
+            }
+
+            if (req.DayNumber != GetDailySequenceNumber(user.CreatedAt, today))
+            {
+                return BadRequest(new { message = "Gói từ vựng không thuộc ngày hiện tại." });
+            }
 
             var existing = await _context.UserLearnedVocabs
                 .FirstOrDefaultAsync(uv => uv.UserId == authenticatedUserId && uv.DayNumber == req.DayNumber && uv.VocabId == req.VocabId, cancellationToken);
@@ -99,12 +130,6 @@ namespace EnglishLearning.API.Controllers
 
             if (existing == null)
             {
-                var user = await _context.Users.FindAsync(new object?[] { authenticatedUserId }, cancellationToken);
-                if (user is null)
-                {
-                    return NotFound(new { message = "Không tìm thấy người dùng." });
-                }
-
                 _context.UserLearnedVocabs.Add(new UserLearnedVocab
                 {
                     UserId = authenticatedUserId,
@@ -190,6 +215,11 @@ namespace EnglishLearning.API.Controllers
             await _context.SaveChangesAsync();
 
             return Ok(new { user.StreakCount, user.Exp, xpReward });
+        }
+
+        private static int GetDailySequenceNumber(DateTime createdAt, DateTime today)
+        {
+            return Math.Max(1, (today.Date - createdAt.Date).Days + 1);
         }
     }
 }

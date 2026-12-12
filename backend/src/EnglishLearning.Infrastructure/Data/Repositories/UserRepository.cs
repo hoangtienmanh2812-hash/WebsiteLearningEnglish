@@ -29,6 +29,19 @@ namespace EnglishLearning.Infrastructure.Data.Repositories
             await _context.Users.AddAsync(user);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<bool> UpdatePasswordHashAsync(Guid userId, string passwordHash)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            if (user == null)
+            {
+                return false;
+            }
+
+            user.PasswordHash = passwordHash;
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
 

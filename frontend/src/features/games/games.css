@@ -1,0 +1,118 @@
+.games-center {
+  width: min(100%, 1120px);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 56px) clamp(12px, 3vw, 32px);
+  color: var(--color-text, #263d32);
+}
+
+.games-center__heading {
+  margin-bottom: 30px;
+}
+
+.games-center__heading > p {
+  margin: 0 0 8px;
+  color: var(--color-green, #3f7654);
+  font-size: 12px;
+  font-weight: 850;
+  letter-spacing: 0.15em;
+}
+
+.games-center__heading h1 {
+  margin: 0 0 8px;
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+.games-center__heading > span {
+  color: var(--color-muted, #6f7e70);
+}
+
+.games-center__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+}
+
+.games-center__card {
+  display: flex;
+  min-height: 300px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 26px;
+  border: 1px solid var(--color-border, #e4e1c8);
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 100% 0, rgb(229 181 63 / 15%), transparent 42%),
+    var(--color-surface, #fffef9);
+  box-shadow: 0 14px 36px rgb(41 75 64 / 8%);
+}
+
+.games-center__icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 17px;
+  background: #e9eddc;
+}
+
+.games-center__icon svg {
+  stroke-width: 1.8;
+}
+
+.games-center__icon--wordle {
+  color: var(--color-green-dark, #2e5447);
+}
+
+.games-center__icon--wordBlast {
+  color: #b38720;
+}
+
+.games-center__icon--wordScramble {
+  color: #8d5b48;
+}
+
+.games-center__icon--vocabularyQuiz {
+  color: #65754c;
+}
+
+.games-center__label {
+  margin-top: 20px;
+  color: var(--color-green, #3f7654);
+  font-size: 11px;
+  font-weight: 850;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.games-center__card h2 {
+  margin: 6px 0;
+  font-size: 25px;
+}
+
+.games-center__card > p {
+  flex: 1;
+  margin: 4px 0 22px;
+  color: var(--color-muted, #6f7e70);
+  line-height: 1.55;
+}
+
+.games-center__play {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 12px;
+  padding: 0 17px;
+  border-radius: 11px;
+  color: #fff;
+  background: var(--color-green, #3f7654);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.games-center__play:hover {
+  background: var(--color-green-dark, #2e5447);
+}
+
+.games-center__play .app-icon {
+  stroke-width: 2;
+}

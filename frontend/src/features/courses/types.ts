@@ -5,6 +5,8 @@ export type Course = {
   title: string;
   description: string;
   thumbnailUrl: string;
+  firstLessonId?: number | null;
+  firstLessonVideoUrl?: string | null;
   level: CourseLevel;
   isActive: boolean;
   createdAt: string;

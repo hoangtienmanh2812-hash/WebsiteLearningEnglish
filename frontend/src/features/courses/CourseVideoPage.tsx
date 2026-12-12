@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import AppIcon from '../../components/common/AppIcon';
 import { getCourseApiError, getCourseDetail } from './courseApi';
 import type { CourseDetail } from './types';
 
@@ -38,7 +39,7 @@ export default function CourseVideoPage() {
 
   return (
     <section className="courses-page course-video" aria-labelledby="course-video-title">
-      <Link className="course-detail__back" to={`/courses/${course.id}`}>← Quay lại chi tiết khóa học</Link>
+      <Link className="course-detail__back" to={`/courses/${course.id}`}><AppIcon name="arrowLeft" size={16} /> Quay lại chi tiết khóa học</Link>
       <div className="course-video__layout">
         <div className="course-video__main">
           <VideoPlayer url={selectedLesson.videoUrl} title={selectedLesson.title} />
@@ -47,10 +48,10 @@ export default function CourseVideoPage() {
           <p>{selectedLesson.description || 'Chưa có mô tả.'}</p>
           <div className="course-video__navigation">
             <button type="button" disabled={!previous} onClick={() => previous && navigate(`/courses/${course.id}/lessons/${previous.id}`)}>
-              ← Video trước
+              <AppIcon name="arrowLeft" size={16} /> Video trước
             </button>
             <button type="button" disabled={!next} onClick={() => next && navigate(`/courses/${course.id}/lessons/${next.id}`)}>
-              Video tiếp theo →
+              Video tiếp theo <AppIcon name="arrowRight" size={16} />
             </button>
           </div>
         </div>

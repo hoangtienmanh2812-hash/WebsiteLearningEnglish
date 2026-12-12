@@ -53,6 +53,14 @@
   gap: 6px;
 }
 
+@media (max-width: 600px) {
+  .quiz-header {
+    gap: 10px;
+    padding: 16px;
+  }
+
+}
+
 /* --- NỘI DUNG CÂU HỎI --- */
 .quiz-content {
   flex: 1;
@@ -185,8 +193,15 @@
 }
 
 .result-message {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   font-size: 24px;
   font-weight: 800;
+}
+
+.result-message .app-icon {
+  flex: 0 0 auto;
 }
 .footer-correct .result-message { color: #58cc02; }
 .footer-wrong .result-message { color: #ea2b2b; }
@@ -237,8 +252,18 @@
 }
 
 .result-icon {
+  display: grid;
+  place-items: center;
   font-size: 80px;
   margin-bottom: 20px;
+}
+
+.result-icon__success {
+  color: var(--color-mustard, #e5b53f);
+}
+
+.result-icon__retry {
+  color: var(--color-green, #3f7654);
 }
 
 .result-title {
@@ -249,16 +274,38 @@
   text-transform: uppercase;
 }
 
+.result-title--failed {
+  color: #b45309;
+}
+
 .result-stats {
   font-size: 20px;
   color: #4b5563;
   margin-bottom: 40px;
 }
 
+.quiz-result .result-stats {
+  margin: 6px 0;
+}
+
+.result-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 24px;
+  width: min(100%, 440px);
+}
+
 .result-actions .action-btn {
-  width: 300px;
-  padding: 16px;
-  font-size: 18px;
+  width: 100%;
+  min-width: 0;
+  padding: 14px 10px;
+  font-size: 16px;
+}
+
+.quiz-layout .result-actions .action-btn {
+  background-color: var(--color-green);
+  box-shadow: 0 4px 0 var(--color-green-dark);
 }
 
 .quiz-skeleton {
@@ -298,6 +345,18 @@
   padding: 18px;
   border: 1px solid #e4e1c8;
   border-radius: 12px;
+}
+
+@media (max-width: 600px) {
+  .result-actions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    width: min(100%, 320px);
+  }
+
+  .result-actions .action-btn {
+    width: 100%;
+  }
 }
 
 @keyframes popIn {

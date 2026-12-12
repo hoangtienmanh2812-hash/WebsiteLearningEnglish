@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
 using EnglishLearning.Infrastructure.Data;
 using EnglishLearning.Application.Features.Admin.Interfaces;
+using EnglishLearning.Application.Features.Progress;
 using EnglishLearning.Domain.Entities;
 using System.Security.Claims;
 
@@ -104,9 +105,17 @@ public class ProgressController : ControllerBase
             }
 
             if (dto == null || dto.LessonId <= 0 ||
-                (dto.UserId != Guid.Empty && dto.UserId != authenticatedUserId))
+                (dto.UserId != Guid.Empty && dto.UserId != authenticatedUserId) ||
+                dto.CorrectAnswers < 0 ||
+                dto.TotalQuestions <= 0 ||
+                dto.CorrectAnswers > dto.TotalQuestions)
             {
                 return BadRequest(new { message = "Dữ liệu gửi lên không hợp lệ." });
+            }
+
+            if (!LessonPassCriteria.HasPassed(dto.CorrectAnswers, dto.TotalQuestions))
+            {
+                return BadRequest(new { message = "Cần trả lời đúng hơn 50% số câu để hoàn thành bài học." });
             }
 
             var isLesson = await _context.Lessons.AnyAsync(lesson =>
@@ -173,4 +182,6 @@ public class CompleteLessonDto
 {
     public Guid UserId { get; set; }
     public int LessonId { get; set; }
+    public int CorrectAnswers { get; set; }
+    public int TotalQuestions { get; set; }
 }

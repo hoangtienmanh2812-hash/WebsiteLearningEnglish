@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import LoginForm from './features/auth/LoginForm';
 import RegisterForm from './features/auth/RegisterForm';
+import PasswordResetForm from './features/auth/PasswordResetForm';
 import ProtectedRoute from './features/auth/ProtectedRoute';
 import DashboardPage from './features/dashboard/DashboardPage';
 import MainLayout from './layouts/MainLayout';
@@ -17,6 +18,9 @@ import AdminCourseLessonsPage from './features/admin/AdminCourseLessonsPage';
 import CourseListPage from './features/courses/CourseListPage';
 import CourseDetailPage from './features/courses/CourseDetailPage';
 import CourseVideoPage from './features/courses/CourseVideoPage';
+import WordlePage from './features/wordle/WordlePage';
+import GameCenterPage from './features/games/GameCenterPage';
+import WordBlastPage from './features/wordblast/WordBlastPage';
 
 import { DailyTasks } from './features/tasks/DailyTasks';
 import { Leaderboard } from './features/leaderboard/leaderboard';
@@ -31,12 +35,16 @@ function App() {
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/login" element={<LoginForm />} />
         <Route path="/register" element={<RegisterForm />} />
+        <Route path="/forgot-password" element={<PasswordResetForm />} />
         
         <Route element={<ProtectedRoute />}>
           {/* Các trang hiển thị bên trong khung giao diện chung MainLayout (có Navbar/Sidebar) */}
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/daily-tasks" element={<DailyTasks />} />
+            <Route path="/games" element={<GameCenterPage />} />
+            <Route path="/word-blast" element={<WordBlastPage />} />
+            <Route path="/wordle" element={<WordlePage />} />
             <Route path="/leaderboard" element={<Leaderboard />} />
             <Route path="/tests" element={<TestsPage />} />
             <Route path="/account" element={<AccountPage />} />

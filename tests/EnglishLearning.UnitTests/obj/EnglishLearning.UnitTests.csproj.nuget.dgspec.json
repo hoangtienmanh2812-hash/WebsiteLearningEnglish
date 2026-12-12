@@ -1,23 +1,24 @@
 {
   "format": 1,
   "restore": {
-    "D:\\TTCSN\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj": {}
+    "D:\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj": {}
   },
   "projects": {
-    "D:\\TTCSN\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj": {
+    "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\TTCSN\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj",
-        "projectName": "EnglishLearning.UnitTests",
-        "projectPath": "D:\\TTCSN\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj",
-        "packagesPath": "C:\\Users\\Admin\\.nuget\\packages\\",
-        "outputPath": "D:\\TTCSN\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\obj\\",
+        "projectUniqueName": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj",
+        "projectName": "EnglishLearning.Application",
+        "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj",
+        "packagesPath": "C:\\Users\\manha\\.nuget\\packages\\",
+        "outputPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Admin\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "D:\\WebsiteLearningEnglish\\backend\\NuGet.Config",
+          "C:\\Users\\manha\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -25,7 +26,97 @@
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj": {
+                "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "BCrypt.Net-Next": {
+              "target": "Package",
+              "version": "[4.0.3, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj",
+        "projectName": "EnglishLearning.Domain",
+        "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj",
+        "packagesPath": "C:\\Users\\manha\\.nuget\\packages\\",
+        "outputPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "D:\\WebsiteLearningEnglish\\backend\\NuGet.Config",
+          "C:\\Users\\manha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -45,7 +136,209 @@
           "auditLevel": "low",
           "auditMode": "direct"
         },
-        "SdkAnalysisLevel": "10.0.400"
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\EnglishLearning.Infrastructure.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\EnglishLearning.Infrastructure.csproj",
+        "projectName": "EnglishLearning.Infrastructure",
+        "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\EnglishLearning.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\manha\\.nuget\\packages\\",
+        "outputPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "D:\\WebsiteLearningEnglish\\backend\\NuGet.Config",
+          "C:\\Users\\manha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj": {
+                "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj"
+              },
+              "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj": {
+                "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Domain\\EnglishLearning.Domain.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
+      },
+      "frameworks": {
+        "net8.0": {
+          "framework": "net8.0",
+          "targetAlias": "net8.0",
+          "dependencies": {
+            "Google.Apis.Auth": {
+              "target": "Package",
+              "version": "[1.77.0, )"
+            },
+            "Google.Apis.Drive.v3": {
+              "target": "Package",
+              "version": "[1.77.0.4301, )"
+            },
+            "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.Relational": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.EntityFrameworkCore.SqlServer": {
+              "target": "Package",
+              "version": "[8.0.8, )"
+            },
+            "Microsoft.Extensions.Caching.Memory": {
+              "target": "Package",
+              "version": "[8.0.1, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            },
+            {
+              "name": "Microsoft.WindowsDesktop.App.Ref",
+              "version": "[8.0.29, 8.0.29]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "D:\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj",
+        "projectName": "EnglishLearning.UnitTests",
+        "projectPath": "D:\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\EnglishLearning.UnitTests.csproj",
+        "packagesPath": "C:\\Users\\manha\\.nuget\\packages\\",
+        "outputPath": "D:\\WebsiteLearningEnglish\\tests\\EnglishLearning.UnitTests\\obj\\",
+        "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
+        "configFilePaths": [
+          "C:\\Users\\manha\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        ],
+        "originalTargetFrameworks": [
+          "net8.0"
+        ],
+        "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "D:\\tx2-package": {}
+        },
+        "frameworks": {
+          "net8.0": {
+            "framework": "net8.0",
+            "targetAlias": "net8.0",
+            "projectReferences": {
+              "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj": {
+                "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Application\\EnglishLearning.Application.csproj"
+              },
+              "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\EnglishLearning.Infrastructure.csproj": {
+                "projectPath": "D:\\WebsiteLearningEnglish\\backend\\src\\EnglishLearning.Infrastructure\\EnglishLearning.Infrastructure.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "10.0.300"
       },
       "frameworks": {
         "net8.0": {
@@ -83,15 +376,15 @@
           "downloadDependencies": [
             {
               "name": "Microsoft.AspNetCore.App.Ref",
-              "version": "[8.0.31, 8.0.31]"
+              "version": "[8.0.29, 8.0.29]"
             },
             {
               "name": "Microsoft.NETCore.App.Ref",
-              "version": "[8.0.31, 8.0.31]"
+              "version": "[8.0.29, 8.0.29]"
             },
             {
               "name": "Microsoft.WindowsDesktop.App.Ref",
-              "version": "[8.0.31, 8.0.31]"
+              "version": "[8.0.29, 8.0.29]"
             }
           ],
           "frameworkReferences": {
@@ -99,7 +392,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

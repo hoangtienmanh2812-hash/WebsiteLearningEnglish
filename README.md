@@ -141,6 +141,19 @@ dotnet run --project src\EnglishLearning.API\EnglishLearning.API.csproj
 
 Profile mặc định chạy môi trường Development. API có địa chỉ `http://localhost:5219` và `https://localhost:7200`; Swagger UI được mở tại `/swagger` trong môi trường Development.
 
+### Cấu hình gửi email khôi phục mật khẩu
+
+Tạo Gmail App Password cho tài khoản gửi thư, sau đó cấu hình bằng User Secrets (không đưa App Password vào source code):
+
+```powershell
+dotnet user-secrets set "Email:Smtp:Username" "your-address@gmail.com" --project backend\src\EnglishLearning.API
+dotnet user-secrets set "Email:Smtp:Password" "<GMAIL_APP_PASSWORD>" --project backend\src\EnglishLearning.API
+```
+
+Có thể thay User Secrets bằng biến môi trường `Email__Smtp__Username` và `Email__Smtp__Password`. Gmail SMTP dùng `smtp.gmail.com:587` với TLS; tùy chọn `Email:Smtp:Host`, `Email:Smtp:Port`, `Email:FromEmail` và `Email:FromName` có thể được đặt qua User Secrets hoặc biến môi trường. Không dùng mật khẩu đăng nhập Gmail thông thường.
+
+OTP được lưu dưới dạng HMAC trong `IMemoryCache`, hết hạn sau 5 phút, tối đa 5 lần nhập sai và giới hạn gửi lại trong 60 giây. Khi OTP hợp lệ, API cấp reset token ngẫu nhiên chỉ dùng một lần, có hiệu lực 10 phút. Không cần migration hoặc thay đổi database. Dữ liệu khôi phục bị xóa nếu backend khởi động lại.
+
 ### Thử chatbot
 
 Chatbot yêu cầu tài khoản đăng nhập và database đã được cập nhật migration. Trong Swagger:
@@ -174,6 +187,38 @@ npm run build
 npm run lint
 npm run preview
 ```
+
+### Trò chơi Wordle
+
+`dbo.WordleWords` tiếp tục cung cấp đáp án cho Daily Word/Practice và thông tin nghĩa, phiên âm, ví dụ. Từ người chơi đoán được xác minh bằng Datamuse, không cần có trong database; Backend chỉ chấp nhận kết quả khớp chính xác với từ nhập. Kết quả được cache (từ hợp lệ 24 giờ, từ không hợp lệ 10 phút), request có timeout 5 giây. Nếu Datamuse lỗi hoặc timeout, API trả lỗi dịch vụ tạm thời và không trừ lượt. Tích hợp Datamuse không thay đổi cấu trúc database hoặc yêu cầu migration mới; lệnh bên dưới chỉ dùng để áp dụng các migration Wordle hiện có.
+
+```powershell
+dotnet ef database update --project backend\src\EnglishLearning.Infrastructure\EnglishLearning.Infrastructure.csproj --startup-project backend\src\EnglishLearning.API\EnglishLearning.API.csproj
+```
+
+Áp dụng migration để cập nhật cả cơ sở dữ liệu đã có bảng `WordleWords`. Các từ seed được thêm theo cách không tạo bản ghi trùng; rollback không xóa bảng hoặc dữ liệu từ vựng.
+
+Sau khi đăng nhập, mở **Wordle** trên thanh điều hướng. API dùng JWT và các endpoint:
+
+- `GET /api/wordle/daily` — tải hoặc tiếp tục lượt Daily Word trong ngày.
+- `POST /api/wordle/practice` — tạo lượt Practice mới.
+- `GET /api/wordle/games/{gameId}` — tải lại trạng thái lượt chơi.
+- `POST /api/wordle/games/{gameId}/guesses` — gửi `{ "guess": "..." }`.
+
+Daily Word dùng ngày UTC và chọn xác định từ danh sách từ đang hoạt động được sắp xếp theo chữ cái, nên cùng ngày và cùng dữ liệu sẽ dùng một đáp án sau khi tải lại hoặc khởi động lại backend. Trạng thái lượt chơi được lưu tạm trong bộ nhớ của backend (không cần bảng mới); các session sẽ hết hạn và không được chia sẻ giữa nhiều instance backend.
+
+### Trò chơi Word Blast
+
+Sau khi đăng nhập, mở **Game Center** trên thanh điều hướng rồi chọn **Word Blast**. Mỗi lượt có 10 câu, 10 giây mỗi câu; ngắm bằng chuột và bấm vào mục tiêu (hoặc chạm trên màn hình cảm ứng) để bắn. Đáp án và điểm số được xác nhận ở backend. Âm thanh có thể bật/tắt bằng nút loa.
+
+Word Blast dùng lại `dbo.WordleWords`, không cần migration hoặc bảng mới. Cần ít nhất 4 từ đang hoạt động, có từ 5 chữ cái và có nghĩa; nên có ít nhất 10 từ để đáp án không lặp trong một lượt. Bảng hiện tại không có cột từ loại nên trò chơi chỉ hiển thị nghĩa tiếng Việt. Các endpoint yêu cầu JWT:
+
+- `POST /api/wordblast/games` — tạo lượt chơi.
+- `GET /api/wordblast/games/{gameId}` — lấy trạng thái lượt chơi.
+- `POST /api/wordblast/games/{gameId}/shots` — gửi `{ "optionId": "..." }` để bắn một trong bốn mục tiêu.
+- `POST /api/wordblast/games/{gameId}/next` — chuyển câu; backend tự ghi nhận hết giờ nếu deadline đã qua.
+
+Trạng thái tạm thời được lưu trong `IMemoryCache` tối đa 2 giờ, không tạo lịch sử trong database và không chia sẻ giữa nhiều instance backend. Nếu backend khởi động lại hoặc session hết hạn, bắt đầu lượt mới.
 
 ### Chạy kiểm thử .NET
 

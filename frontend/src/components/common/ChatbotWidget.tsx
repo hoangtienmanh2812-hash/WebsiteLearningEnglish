@@ -13,6 +13,7 @@ import {
   sendChatbotMessage,
   type ChatbotMessage,
 } from '../../features/chatbot/chatbotApi';
+import AppIcon from './AppIcon';
 import './chatbotWidget.css';
 
 interface ChatMessage {
@@ -226,10 +227,7 @@ export default function ChatbotWidget() {
         >
           <header className="chatbot-panel__header">
             <span className="chatbot-avatar" aria-hidden="true">
-              <svg viewBox="0 0 32 32" fill="none">
-                <path d="M8 13.5a8 8 0 0 1 16 0v7a3 3 0 0 1-3 3h-2v-7h4M8 16.5h4v7h-1a3 3 0 0 1-3-3v-4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                <path d="M13 14h.01M19 14h.01M13 19c1.7 1.4 4.3 1.4 6 0" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-              </svg>
+              <AppIcon name="bot" size={30} />
             </span>
             <div className="chatbot-panel__identity">
               <strong>English Buddy</strong>
@@ -241,19 +239,14 @@ export default function ChatbotWidget() {
               onClick={() => setIsOpen(false)}
               aria-label="Đóng khung chat"
             >
-              <svg viewBox="0 0 20 20" aria-hidden="true">
-                <path d="m5 5 10 10M15 5 5 15" />
-              </svg>
+              <AppIcon name="x" size={18} />
             </button>
           </header>
 
           <div className="chatbot-panel__body" ref={bodyRef}>
             <div className="chatbot-panel__welcome">
               <span className="chatbot-avatar chatbot-avatar--small" aria-hidden="true">
-                <svg viewBox="0 0 32 32" fill="none">
-                  <path d="M8 13.5a8 8 0 0 1 16 0v7a3 3 0 0 1-3 3h-2v-7h4M8 16.5h4v7h-1a3 3 0 0 1-3-3v-4Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <path d="M13 14h.01M19 14h.01M13 19c1.7 1.4 4.3 1.4 6 0" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
+                <AppIcon name="bot" size={25} />
               </span>
               <div>
                 <strong>English Buddy</strong>
@@ -268,14 +261,18 @@ export default function ChatbotWidget() {
                   key={message.id}
                 >
                   {message.sender === 'assistant' && (
-                    <span className="chatbot-message__avatar" aria-hidden="true">E</span>
+                    <span className="chatbot-message__avatar" aria-hidden="true">
+                      <AppIcon name="bot" size={15} />
+                    </span>
                   )}
                   <p>{message.text}</p>
                 </div>
               ))}
               {isSending && (
                 <div className="chatbot-message chatbot-message--assistant" role="status">
-                  <span className="chatbot-message__avatar" aria-hidden="true">E</span>
+                  <span className="chatbot-message__avatar" aria-hidden="true">
+                    <AppIcon name="bot" size={15} />
+                  </span>
                   <p className="chatbot-typing"><i /><i /><i /><span className="visually-hidden">English Buddy đang trả lời</span></p>
                 </div>
               )}
@@ -295,9 +292,7 @@ export default function ChatbotWidget() {
                     onClick={() => void sendMessage(suggestion)}
                   >
                     {suggestion}
-                    <svg viewBox="0 0 16 16" aria-hidden="true">
-                      <path d="m6 3 5 5-5 5" />
-                    </svg>
+                    <AppIcon name="chevronRight" size={16} />
                   </button>
                 ))}
               </div>
@@ -335,10 +330,7 @@ export default function ChatbotWidget() {
               disabled={!draft.trim() || !historyLoaded || isLoadingHistory || isSending}
               aria-label="Gửi tin nhắn"
             >
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="m21 3-7.2 18-3.9-7.9L2 9.2 21 3Z" />
-                <path d="M9.9 13.1 21 3" />
-              </svg>
+              <AppIcon name="send" size={19} />
             </button>
           </form>
           <p className="chatbot-panel__disclaimer">Câu trả lời được tạo bởi Gemini</p>
@@ -357,18 +349,9 @@ export default function ChatbotWidget() {
         aria-expanded={isOpen}
         title="Kéo để di chuyển, nhấn để mở chat"
       >
-        {isOpen ? (
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" />
-          </svg>
-        ) : (
-          <>
-            <svg viewBox="0 0 28 28" aria-hidden="true">
-              <path d="M14 3.5a10.5 10.5 0 0 0-9 15.9L4 24l4.8-1.6A10.5 10.5 0 1 0 14 3.5Z" />
-              <path d="M9.5 11h.01M14 11h.01M18.5 11h.01M9 15.5c1.1 1.6 2.8 2.5 5 2.5s3.9-.9 5-2.5" />
-            </svg>
-          </>
-        )}
+        {isOpen
+          ? <AppIcon name="x" size={22} />
+          : <AppIcon name="messageCircle" size={26} />}
       </button>
     </div>
   );

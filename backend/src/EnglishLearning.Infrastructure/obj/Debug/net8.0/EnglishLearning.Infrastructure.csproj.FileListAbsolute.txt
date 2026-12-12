@@ -40,3 +40,9 @@ D:\TTCSN\WebsiteLearningEnglish\backend\src\EnglishLearning.Infrastructure\obj\D
 D:\TTCSN\WebsiteLearningEnglish\backend\src\EnglishLearning.Infrastructure\obj\Debug\net8.0\refint\EnglishLearning.Infrastructure.dll
 D:\TTCSN\WebsiteLearningEnglish\backend\src\EnglishLearning.Infrastructure\obj\Debug\net8.0\EnglishLearning.Infrastructure.pdb
 D:\TTCSN\WebsiteLearningEnglish\backend\src\EnglishLearning.Infrastructure\obj\Debug\net8.0\ref\EnglishLearning.Infrastructure.dll
+C:\Users\manha\.copilot\session-state\c8ddfaf8-272d-475e-a3fc-cb554f8313c4\files\build-output\EnglishLearning.Infrastructure.deps.json
+C:\Users\manha\.copilot\session-state\c8ddfaf8-272d-475e-a3fc-cb554f8313c4\files\build-output\EnglishLearning.Infrastructure.dll
+C:\Users\manha\.copilot\session-state\c8ddfaf8-272d-475e-a3fc-cb554f8313c4\files\build-output\EnglishLearning.Infrastructure.pdb
+C:\Users\manha\AppData\Local\Temp\EnglishLearningWordleBuild\Debug\net8.0\EnglishLearning.Infrastructure.deps.json
+C:\Users\manha\AppData\Local\Temp\EnglishLearningWordleBuild\Debug\net8.0\EnglishLearning.Infrastructure.dll
+C:\Users\manha\AppData\Local\Temp\EnglishLearningWordleBuild\Debug\net8.0\EnglishLearning.Infrastructure.pdb

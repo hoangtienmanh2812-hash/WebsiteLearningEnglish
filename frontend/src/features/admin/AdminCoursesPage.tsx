@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Course, CourseLevel } from '../courses/types';
+import { getYouTubeThumbnailUrl } from '../courses/videoThumbnail';
 import {
   createCourse,
   deleteCourse,
@@ -106,60 +107,64 @@ export default function AdminCoursesPage() {
         <div className="admin-courses__empty">Chưa có khóa học phù hợp.</div>
       ) : (
         <div className="admin-courses__grid">
-          {courses.map((course) => (
-            <article className="admin-courses__card" key={course.id}>
-              {course.thumbnailUrl ? (
-                <img src={course.thumbnailUrl} alt="" className="admin-courses__thumbnail" />
-              ) : (
-                <div className="admin-courses__thumbnail admin-courses__thumbnail--empty">English Edu</div>
-              )}
-              <div className="admin-courses__card-body">
-                <div className="admin-courses__card-title">
-                  <h2>{course.title}</h2>
-                  <span className={course.isActive ? 'admin-courses__badge--active' : 'admin-courses__badge--off'}>
-                    {course.isActive ? 'Đang hoạt động' : 'Đã tắt'}
-                  </span>
+          {courses.map((course) => {
+            const thumbnailUrl = getYouTubeThumbnailUrl(course.firstLessonVideoUrl) ?? course.thumbnailUrl;
+
+            return (
+              <article className="admin-courses__card" key={course.id}>
+                {thumbnailUrl ? (
+                  <img src={thumbnailUrl} alt="" className="admin-courses__thumbnail" />
+                ) : (
+                  <div className="admin-courses__thumbnail admin-courses__thumbnail--empty">English Edu</div>
+                )}
+                <div className="admin-courses__card-body">
+                  <div className="admin-courses__card-title">
+                    <h2>{course.title}</h2>
+                    <span className={course.isActive ? 'admin-courses__badge--active' : 'admin-courses__badge--off'}>
+                      {course.isActive ? 'Đang hoạt động' : 'Đã tắt'}
+                    </span>
+                  </div>
+                  <p>{course.description || 'Chưa có mô tả.'}</p>
+                  <strong>{course.level}</strong>
+                  <div className="admin-courses__actions">
+                    <Link className="admin-courses__text-button" to={`/admin/courses/${course.id}/lessons`}>Nội dung</Link>
+                    <button type="button" className="admin-courses__text-button" onClick={() => openEdit(course)}>Sửa</button>
+                    <button
+                      type="button"
+                      className="admin-courses__text-button"
+                      onClick={async () => {
+                        try {
+                          await setCourseActive(course.id, !course.isActive);
+                          setNotice(course.isActive ? 'Đã tắt khóa học.' : 'Đã bật khóa học.');
+                          await load();
+                        } catch (caught: unknown) {
+                          setError(getAdminCoursesError(caught));
+                        }
+                      }}
+                    >
+                      {course.isActive ? 'Tắt' : 'Bật'}
+                    </button>
+                    <button
+                      type="button"
+                      className="admin-courses__text-button admin-courses__text-button--danger"
+                      onClick={async () => {
+                        if (!window.confirm(`Bạn có chắc muốn xóa khóa học "${course.title}"?`)) return;
+                        try {
+                          await deleteCourse(course.id);
+                          setNotice('Đã xóa khóa học.');
+                          await load();
+                        } catch (caught: unknown) {
+                          setError(getAdminCoursesError(caught));
+                        }
+                      }}
+                    >
+                      Xóa
+                    </button>
+                  </div>
                 </div>
-                <p>{course.description || 'Chưa có mô tả.'}</p>
-                <strong>{course.level}</strong>
-                <div className="admin-courses__actions">
-                  <Link className="admin-courses__text-button" to={`/admin/courses/${course.id}/lessons`}>Nội dung</Link>
-                  <button type="button" className="admin-courses__text-button" onClick={() => openEdit(course)}>Sửa</button>
-                  <button
-                    type="button"
-                    className="admin-courses__text-button"
-                    onClick={async () => {
-                      try {
-                        await setCourseActive(course.id, !course.isActive);
-                        setNotice(course.isActive ? 'Đã tắt khóa học.' : 'Đã bật khóa học.');
-                        await load();
-                      } catch (caught: unknown) {
-                        setError(getAdminCoursesError(caught));
-                      }
-                    }}
-                  >
-                    {course.isActive ? 'Tắt' : 'Bật'}
-                  </button>
-                  <button
-                    type="button"
-                    className="admin-courses__text-button admin-courses__text-button--danger"
-                    onClick={async () => {
-                      if (!window.confirm(`Bạn có chắc muốn xóa khóa học "${course.title}"?`)) return;
-                      try {
-                        await deleteCourse(course.id);
-                        setNotice('Đã xóa khóa học.');
-                        await load();
-                      } catch (caught: unknown) {
-                        setError(getAdminCoursesError(caught));
-                      }
-                    }}
-                  >
-                    Xóa
-                  </button>
-                </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
 

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import AppIcon from '../../components/common/AppIcon';
 import { useNavigate } from 'react-router-dom';
 import { clearAuthSession, getAuthUser, updateAuthUser } from '../auth/authStorage';
 import {
@@ -147,15 +148,15 @@ export default function AccountPage() {
             <div className="account-page__main">
               <section className="account-page__stats" aria-label="Thống kê học tập">
                 <article className="account-page__stat">
-                  <span className="account-page__stat-icon" aria-hidden="true">✦</span>
+                  <span className="account-page__stat-icon" aria-hidden="true"><AppIcon name="sparkles" size={19} /></span>
                   <div><strong>{profile?.exp ?? 0}</strong><span>Điểm kinh nghiệm</span></div>
                 </article>
                 <article className="account-page__stat">
-                  <span className="account-page__stat-icon" aria-hidden="true">⌁</span>
+                  <span className="account-page__stat-icon" aria-hidden="true"><AppIcon name="flame" size={19} /></span>
                   <div><strong>{profile?.streakCount ?? 0} ngày</strong><span>Chuỗi học liên tiếp</span></div>
                 </article>
                 <article className="account-page__stat">
-                  <span className="account-page__stat-icon" aria-hidden="true">✓</span>
+                  <span className="account-page__stat-icon" aria-hidden="true"><AppIcon name="bookOpenCheck" size={19} /></span>
                   <div>
                     <strong>{profile?.completedLessons ?? 0}/{profile?.totalLessons ?? 0}</strong>
                     <span>Bài học hoàn thành</span>
@@ -165,7 +166,7 @@ export default function AccountPage() {
 
               <section className="account-page__card" aria-labelledby="account-profile-heading">
                 <div className="account-page__section-heading">
-                  <span className="account-page__section-icon" aria-hidden="true">◎</span>
+                  <span className="account-page__section-icon" aria-hidden="true"><AppIcon name="user" size={19} /></span>
                   <div>
                     <h2 id="account-profile-heading">Thông tin cá nhân</h2>
                     <p>Cập nhật tên hiển thị trên hồ sơ của bạn.</p>
@@ -202,7 +203,7 @@ export default function AccountPage() {
 
               <section className="account-page__card" aria-labelledby="account-security-heading">
                 <div className="account-page__section-heading">
-                  <span className="account-page__section-icon account-page__section-icon--security" aria-hidden="true">⌑</span>
+                  <span className="account-page__section-icon account-page__section-icon--security" aria-hidden="true"><AppIcon name="lock" size={19} /></span>
                   <div>
                     <h2 id="account-security-heading">Bảo mật tài khoản</h2>
                     <p>Đổi mật khẩu định kỳ để bảo vệ tài khoản của bạn.</p>

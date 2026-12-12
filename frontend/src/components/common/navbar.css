@@ -27,7 +27,7 @@
 .navbar__brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 0;
   font-size: clamp(16px, 1.15vw, 20px);
   font-weight: 800;
   color: #fcfbf1;
@@ -35,15 +35,13 @@
   padding: 0 12px 32px 12px; 
 }
 
-.navbar__brand-mark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.navbar__brand .english-edu-logo {
+  gap: 10px;
+}
+
+.navbar__brand .english-edu-logo__mark {
   width: 36px;
   height: 36px;
-  background-color: #e5b53f;
-  border-radius: 8px;
-  color: #fff;
 }
 
 /* --- CÁC NÚT ĐIỀU HƯỚNG --- */
@@ -194,6 +192,9 @@
   .navbar__brand {
     padding: 0;
   }
+  .navbar__brand .english-edu-logo__wordmark {
+    display: none;
+  }
   .navbar__navigation {
     display: none; /* Ẩn tạm thanh điều hướng trên mobile để tránh chật */
   }
@@ -214,9 +215,17 @@
   }
 
   .navbar__brand {
-    gap: 9px;
+    gap: 0;
     padding-right: 4px;
     padding-left: 4px;
+  }
+
+  .navbar__brand .english-edu-logo {
+    gap: 7px;
+  }
+
+  .navbar__brand .english-edu-logo__wordmark {
+    font-size: 15px;
   }
 
   .navbar__link {

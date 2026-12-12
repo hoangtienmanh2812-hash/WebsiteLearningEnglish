@@ -34,23 +34,22 @@ body:has(.auth-page) {
   text-align: center;
 }
 
-.auth-visual__title {
-  margin: 0 0 16px;
-}
-
-.auth-visual__title svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
+.auth-visual__logo {
+  justify-content: center;
   filter: drop-shadow(0 3px 8px rgb(0 0 0 / 60%));
 }
 
-.auth-visual__title text {
-  fill: #fff;
+.auth-visual__logo .english-edu-logo__mark {
+  width: clamp(54px, 7vw, 82px);
+  height: clamp(54px, 7vw, 82px);
+}
+
+.auth-visual__logo .english-edu-logo__wordmark {
+  color: #fff;
   font-family: 'Times New Roman', serif;
-  font-size: 100px;
-  font-weight: 800;
+  font-size: clamp(42px, 6.4vw, 76px);
+  font-weight: 850;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 45%);
 }
 
 .auth-visual__copy p {
@@ -232,6 +231,49 @@ body:has(.auth-page) {
 button.auth-link {
   padding: 0;
   cursor: pointer;
+}
+
+button.auth-link:disabled {
+  color: #928783;
+  cursor: wait;
+  text-decoration: none;
+}
+
+.auth-link--button {
+  justify-self: center;
+  padding: 5px;
+  cursor: pointer;
+}
+
+.otp-inputs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.otp-input {
+  width: 100%;
+  min-width: 0;
+  height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.otp-input:focus {
+  border-color: #d22616;
+  box-shadow: 0 0 0 3px rgb(210 38 22 / 12%);
+}
+
+.form-field > .form-input {
+  padding: 0 12px;
 }
 
 .auth-link:hover {

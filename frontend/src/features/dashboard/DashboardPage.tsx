@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getAuthToken, getAuthUser } from '../auth/authStorage';
 import { SkeletonBlock } from '../../components/common/Skeleton';
+import AppIcon, { type AppIconName } from '../../components/common/AppIcon';
 import './dashboard.css';
 
 interface LessonProgress {
@@ -11,6 +12,19 @@ interface LessonProgress {
   isCompleted: boolean;
 }
 
+const lessonIcons: AppIconName[] = [
+  'bookOpen',
+  'headphones',
+  'mic',
+  'notebook',
+  'library',
+  'puzzle',
+  'crosshair',
+  'trophy',
+  'rocket',
+  'gift',
+];
+
 export default function DashboardPage() {
   const user = getAuthUser();
   const navigate = useNavigate();
@@ -18,7 +32,6 @@ export default function DashboardPage() {
   const [loadedProgressUserId, setLoadedProgressUserId] = useState<string | null>(null);
   const userId = user?.id;
   const isLoadingProgress = Boolean(userId && loadedProgressUserId !== userId);
-  const lessonIcons = ['📖', '🎧', '🗣️️', '📝', '📚', '🧩', '🎯', '🏆', '🚀', '🎁'];
   const firstUnlockedIndex = lessonsProgress.findIndex((progress) => progress.isUnlocked && !progress.isCompleted);
 
   useEffect(() => {
@@ -111,6 +124,13 @@ export default function DashboardPage() {
                 const isStartingLesson = index === firstUnlockedIndex;
                 const displayTitle = progress.title.replace(/^Bài\s*\d+\s*:?\s*/i, '') || `Bài ${index + 1}`;
                 const nodeClass = `node ${isCompleted ? 'completed' : ''} ${isUnlocked ? 'unlocked' : 'locked'}`;
+                const iconName: AppIconName = isCompleted
+                  ? 'check'
+                  : !isUnlocked
+                    ? 'lock'
+                    : isStartingLesson
+                      ? 'star'
+                      : lessonIcons[index % lessonIcons.length];
 
                 return (
                   <button
@@ -126,7 +146,7 @@ export default function DashboardPage() {
                     }}
                   >
                     <div className="circle">
-                      {isCompleted ? '✓' : isUnlocked ? isStartingLesson ? '★' : lessonIcons[index % lessonIcons.length] : '🔒'}
+                      <AppIcon name={iconName} size={34} strokeWidth={2} />
                     </div>
                     {isStartingLesson && <span className="node__start" aria-hidden="true">Bắt đầu</span>}
                     <span className="node__order">Bài {index + 1}</span>

@@ -109,7 +109,7 @@ export default function LoginForm() {
           <button
             className="auth-link"
             type="button"
-            onClick={() => setNotice('Tính năng khôi phục mật khẩu sẽ sớm được bổ sung.')}
+            onClick={() => navigate('/forgot-password', { state: { email } })}
           >
             Quên mật khẩu?
           </button>

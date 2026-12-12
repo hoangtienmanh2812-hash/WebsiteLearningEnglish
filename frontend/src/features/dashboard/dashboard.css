@@ -405,6 +405,11 @@
   transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
+.circle .app-icon {
+  width: clamp(28px, 3vw, 36px);
+  height: clamp(28px, 3vw, 36px);
+}
+
 .node:not(:disabled) .circle:hover,
 .node:not(:disabled):active .circle {
   transform: translateY(5px);

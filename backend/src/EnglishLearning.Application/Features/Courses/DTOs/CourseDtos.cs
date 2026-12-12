@@ -6,6 +6,8 @@ public sealed class CourseDto
     public string Title { get; init; } = string.Empty;
     public string Description { get; init; } = string.Empty;
     public string ThumbnailUrl { get; init; } = string.Empty;
+    public int? FirstLessonId { get; init; }
+    public string? FirstLessonVideoUrl { get; init; }
     public string Level { get; init; } = string.Empty;
     public bool IsActive { get; init; }
     public DateTime CreatedAt { get; init; }

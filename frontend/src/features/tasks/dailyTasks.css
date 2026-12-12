@@ -35,22 +35,16 @@
   font-size: 14px;
 }
 
-.daily-tasks__day-picker {
-  display: grid;
-  gap: 6px;
-  color: var(--daily-muted);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.daily-tasks__day-picker select {
-  min-width: 120px;
-  padding: 10px 34px 10px 12px;
+.daily-tasks__day-label {
+  align-self: center;
+  padding: 9px 13px;
   border: 1px solid var(--daily-border);
-  border-radius: 12px;
-  background: #fff;
-  color: var(--daily-ink);
-  font: inherit;
+  border-radius: 999px;
+  color: #37714d;
+  background: #f2f8f2;
+  font-size: 13px;
+  font-weight: 750;
+  white-space: nowrap;
 }
 
 .daily-mission {
@@ -81,7 +75,9 @@
 }
 
 .daily-mission__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 12px;
   color: var(--daily-accent);
   font-size: 13px;
@@ -114,6 +110,9 @@
 }
 
 .daily-level__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--daily-accent);
   font-size: 12px;
   font-weight: 750;
@@ -218,8 +217,7 @@
 }
 
 .vocab-card:focus-visible,
-.daily-word__actions button:focus-visible,
-.daily-tasks__day-picker select:focus-visible {
+.daily-word__actions button:focus-visible {
   outline: 3px solid rgb(187 57 44 / 24%);
   outline-offset: 3px;
 }
@@ -284,6 +282,10 @@
 }
 
 .daily-word__actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-height: 44px;
   padding: 10px 14px;
   border: 1px solid var(--daily-border);
@@ -336,8 +338,9 @@
   text-align: center;
 }
 
-.daily-word__complete > span {
-  font-size: 34px;
+.daily-word__complete > .app-icon {
+  display: block;
+  color: var(--color-green, #3f7654);
 }
 
 .daily-word__complete h3 {
@@ -387,7 +390,6 @@
   gap: 10px;
 }
 
-.daily-skeleton__picker,
 .daily-skeleton__progress,
 .daily-skeleton__card {
   border-radius: 12px;
@@ -423,12 +425,6 @@
     max-width: 300px;
     font-size: 13px;
     line-height: 1.5;
-  }
-
-  .daily-tasks__day-picker select {
-    min-width: 94px;
-    padding: 9px 22px 9px 9px;
-    font-size: 12px;
   }
 
   .daily-mission {

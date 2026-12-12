@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import AppIcon from '../../components/common/AppIcon';
 import { getCourseApiError, getCourseDetail } from './courseApi';
 import type { CourseDetail } from './types';
 
@@ -28,7 +29,7 @@ export default function CourseDetailPage() {
 
   return (
     <section className="courses-page course-detail" aria-labelledby="course-detail-title">
-      <Link className="course-detail__back" to="/courses">← Danh sách khóa học</Link>
+      <Link className="course-detail__back" to="/courses"><AppIcon name="arrowLeft" size={16} /> Danh sách khóa học</Link>
       <header className="course-detail__header">
         {course.thumbnailUrl && <img src={course.thumbnailUrl} alt="" />}
         <div>

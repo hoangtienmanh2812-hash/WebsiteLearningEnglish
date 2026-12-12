@@ -1,0 +1,34 @@
+.sound-toggle {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 11px;
+  border: 1px solid var(--color-border, #e4e1c8);
+  border-radius: 999px;
+  color: var(--color-green-dark, #2e5447);
+  background: var(--color-surface, #fffef9);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sound-toggle:hover {
+  background: var(--color-surface-soft, #f2f1e4);
+}
+
+.sound-toggle:focus-visible {
+  outline: 3px solid rgb(63 118 84 / 25%);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .sound-toggle--compact {
+    width: 40px;
+    padding: 8px;
+    font-size: 0;
+  }
+}

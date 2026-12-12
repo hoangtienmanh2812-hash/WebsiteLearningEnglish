@@ -22,6 +22,7 @@ namespace EnglishLearning.Infrastructure.Data
         public DbSet<ChatMessage> ChatMessages { get; set; }
         public DbSet<Course> Courses { get; set; }
         public DbSet<CourseLesson> CourseLessons { get; set; }
+        public DbSet<WordleWord> WordleWords { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
@@ -154,6 +155,29 @@ namespace EnglishLearning.Infrastructure.Data
                     .WithMany(course => course.Lessons)
                     .HasForeignKey(lesson => lesson.CourseId)
                     .OnDelete(DeleteBehavior.Cascade);
+            });
+
+            modelBuilder.Entity<WordleWord>(entity =>
+            {
+                entity.ToTable("WordleWords");
+                entity.HasKey(word => word.Id);
+                entity.Property(word => word.Word)
+                    .IsRequired()
+                    .HasColumnType("varchar(5)")
+                    .HasMaxLength(5);
+                entity.HasIndex(word => word.Word).IsUnique();
+                entity.Property(word => word.Meaning)
+                    .IsRequired()
+                    .HasColumnType("nvarchar(500)")
+                    .HasMaxLength(500);
+                entity.Property(word => word.Phonetic)
+                    .HasColumnType("varchar(100)")
+                    .HasMaxLength(100);
+                entity.Property(word => word.Example)
+                    .HasColumnType("nvarchar(500)")
+                    .HasMaxLength(500);
+                entity.Property(word => word.IsActive).IsRequired().HasDefaultValue(true);
+                entity.Property(word => word.IsAnswer).IsRequired().HasDefaultValue(true);
             });
         }
     }

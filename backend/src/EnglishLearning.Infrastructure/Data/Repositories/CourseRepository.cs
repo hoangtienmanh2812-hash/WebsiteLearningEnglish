@@ -34,6 +34,12 @@ public sealed class CourseRepository : ICourseRepository
             query = query.Where(course => course.IsActive == isActive.Value);
         }
 
+        query = query.Include(course => course.Lessons
+            .Where(lesson => lesson.IsActive)
+            .OrderBy(lesson => lesson.OrderIndex)
+            .ThenBy(lesson => lesson.Id)
+            .Take(1));
+
         return await query
             .OrderByDescending(course => course.CreatedAt)
             .ThenBy(course => course.Id)

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getCourseApiError, getCourses } from './courseApi';
 import type { Course, CourseLevel } from './types';
+import { getYouTubeThumbnailUrl } from './videoThumbnail';
 import './course.css';
 
 export default function CourseListPage() {
@@ -51,21 +52,31 @@ export default function CourseListPage() {
         <div className="courses-page__empty">Chưa có khóa học đang hoạt động.</div>
       ) : (
         <div className="courses-page__grid">
-          {courses.map((course) => (
-            <article className="courses-page__card" key={course.id}>
-              {course.thumbnailUrl ? (
-                <img src={course.thumbnailUrl} alt="" />
-              ) : (
-                <div className="courses-page__thumbnail--empty">English Edu</div>
-              )}
-              <div>
-                <span className="courses-page__level">{course.level}</span>
-                <h2>{course.title}</h2>
-                <p>{course.description || 'Chưa có mô tả.'}</p>
-                <Link to={`/courses/${course.id}`}>Xem khóa học</Link>
-              </div>
-            </article>
-          ))}
+          {courses.map((course) => {
+            const firstVideoThumbnail = getYouTubeThumbnailUrl(course.firstLessonVideoUrl);
+            const thumbnailUrl = firstVideoThumbnail ?? course.thumbnailUrl;
+            const destination = course.firstLessonId
+              ? `/courses/${course.id}/lessons/${course.firstLessonId}`
+              : `/courses/${course.id}`;
+
+            return (
+              <article className="courses-page__card" key={course.id}>
+                <Link className="courses-page__card-link" to={destination}>
+                  {thumbnailUrl ? (
+                    <img src={thumbnailUrl} alt="" />
+                  ) : (
+                    <div className="courses-page__thumbnail--empty">English Edu</div>
+                  )}
+                  <div>
+                    <span className="courses-page__level">{course.level}</span>
+                    <h2>{course.title}</h2>
+                    <p>{course.description || 'Chưa có mô tả.'}</p>
+                    <span className="courses-page__card-cta">Xem khóa học</span>
+                  </div>
+                </Link>
+              </article>
+            );
+          })}
         </div>
       )}
     </section>

@@ -92,16 +92,27 @@ public sealed class CourseService : ICourseService
                ?? normalized;
     }
 
-    private static CourseDto Map(Course course) => new()
+    private static CourseDto Map(Course course)
     {
-        Id = course.Id,
-        Title = course.Title,
-        Description = course.Description,
-        ThumbnailUrl = course.ThumbnailUrl,
-        Level = course.Level,
-        IsActive = course.IsActive,
-        CreatedAt = course.CreatedAt
-    };
+        var firstLesson = course.Lessons
+            .Where(lesson => lesson.IsActive)
+            .OrderBy(lesson => lesson.OrderIndex)
+            .ThenBy(lesson => lesson.Id)
+            .FirstOrDefault();
+
+        return new CourseDto
+        {
+            Id = course.Id,
+            Title = course.Title,
+            Description = course.Description,
+            ThumbnailUrl = course.ThumbnailUrl,
+            FirstLessonId = firstLesson?.Id,
+            FirstLessonVideoUrl = firstLesson?.VideoUrl,
+            Level = course.Level,
+            IsActive = course.IsActive,
+            CreatedAt = course.CreatedAt
+        };
+    }
 
     private static CourseDetailDto MapDetail(Course course) => new()
     {

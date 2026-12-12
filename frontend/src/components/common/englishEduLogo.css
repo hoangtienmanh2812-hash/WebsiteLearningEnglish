@@ -1,0 +1,36 @@
+.english-edu-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: inherit;
+  line-height: 1;
+}
+
+.english-edu-logo__mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+}
+
+.english-edu-logo__wordmark {
+  color: inherit;
+  font-size: inherit;
+  font-weight: 850;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.english-edu-logo__wordmark strong {
+  color: #e5b53f;
+  font-weight: inherit;
+}
+
+.english-edu-logo--mark {
+  gap: 0;
+}
+
+.english-edu-logo--mark .english-edu-logo__mark {
+  width: 40px;
+  height: 40px;
+}

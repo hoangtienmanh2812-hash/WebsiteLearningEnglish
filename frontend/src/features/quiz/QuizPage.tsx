@@ -1,8 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { getAuthToken, getAuthUser } from '../auth/authStorage';
 import { SkeletonBlock } from '../../components/common/Skeleton';
-import './quiz.css';
+import SoundToggle from '../../components/common/SoundToggle';
+import AppIcon from '../../components/common/AppIcon';
+import { playCorrectSound, playWrongSound } from '../../services/audioService';
+import { getAccuracyPercentage, hasPassedAttempt } from '../../services/lessonPassCriteria';
+import './Quiz.css';
+
+const INITIAL_HEARTS = 5;
 
 interface Question {
   id: number;
@@ -26,6 +32,7 @@ export default function QuizPage() {
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [score, setScore] = useState(0);
+  const [hearts, setHearts] = useState(INITIAL_HEARTS);
   const [showResult, setShowResult] = useState(false);
   const [attachmentPath, setAttachmentPath] = useState<string | null>(null);
   const [attachment, setAttachment] = useState<Attachment | null>(null);
@@ -33,6 +40,7 @@ export default function QuizPage() {
   const [attachmentError, setAttachmentError] = useState<string | null>(null);
   const [xpEarned, setXpEarned] = useState(0);
   const [xpError, setXpError] = useState<string | null>(null);
+  const feedbackQuestion = useRef<string | null>(null);
 
   useEffect(() => {
     async function fetchQuestions() {
@@ -144,8 +152,9 @@ export default function QuizPage() {
   }, [attachmentPath]);
 
   // Hàm gọi API báo hoàn thành bài học khi user bấm kết thúc
-  const markLessonAsCompleted = async () => {
+  const markLessonAsCompleted = async (correctAnswers: number, totalQuestions: number) => {
     if (!user?.id || !id) return;
+    if (!hasPassedAttempt(correctAnswers, totalQuestions)) return;
     const token = getAuthToken();
     if (!token) {
       setXpError('Đăng nhập lại để nhận EXP hoàn thành bài học.');
@@ -162,6 +171,8 @@ export default function QuizPage() {
         body: JSON.stringify({
           userId: user.id,
           lessonId: Number(id), // Gửi đúng số thứ tự bài học hiện tại lên để mở khóa bài tiếp theo
+          correctAnswers,
+          totalQuestions,
         }),
       });
       if (!response.ok) {
@@ -246,6 +257,20 @@ export default function QuizPage() {
   const progressPercent = (currentIdx / questions.length) * 100;
 
   const handleCheck = async () => {
+    if (isSubmitted || !selectedOption) {
+      return;
+    }
+
+    const questionKey = `${id}:${currentIdx}`;
+    if (feedbackQuestion.current !== questionKey) {
+      feedbackQuestion.current = questionKey;
+      if (selectedOption === currentQuestion.correctAnswer) {
+        playCorrectSound();
+      } else {
+        playWrongSound();
+      }
+    }
+
     setIsSubmitted(true);
     if (selectedOption === currentQuestion.correctAnswer) {
       setScore(score + 1);
@@ -253,6 +278,8 @@ export default function QuizPage() {
         currentIdx,
         currentQuestion.options.indexOf(selectedOption),
       );
+    } else {
+      setHearts((previous) => Math.max(0, previous - 1));
     }
   };
 
@@ -262,24 +289,60 @@ export default function QuizPage() {
       setSelectedOption(null);
       setIsSubmitted(false);
     } else {
-      // Đã đến câu cuối cùng, tiến hành gọi API mở khóa bài tiếp theo
-      await markLessonAsCompleted();
+      if (hasPassedAttempt(score, questions.length)) {
+        await markLessonAsCompleted(score, questions.length);
+      }
       setShowResult(true);
     }
   };
 
+  const handleRetry = () => {
+    setCurrentIdx(0);
+    setSelectedOption(null);
+    setIsSubmitted(false);
+    setScore(0);
+    setHearts(INITIAL_HEARTS);
+    setShowResult(false);
+    setXpEarned(0);
+    setXpError(null);
+    feedbackQuestion.current = null;
+  };
+
   if (showResult) {
+    const hasPassed = hasPassedAttempt(score, questions.length);
+    const wrongAnswers = questions.length - score;
+    const accuracy = getAccuracyPercentage(score, questions.length);
+
     return (
       <div className="quiz-layout">
         <main className="quiz-result">
-          <div className="result-icon">🏆</div>
-          <h2 className="result-title">Hoàn thành bài học!</h2>
+          <div className="result-icon">
+            <AppIcon
+              name={hasPassed ? 'trophy' : 'rotateCcw'}
+              size={64}
+              className={hasPassed ? 'result-icon__success' : 'result-icon__retry'}
+            />
+          </div>
+          <h2 className={`result-title${hasPassed ? '' : ' result-title--failed'}`}>
+            {hasPassed ? 'Hoàn thành bài học!' : 'Chưa đạt yêu cầu'}
+          </h2>
           <p className="result-stats">
-            Bạn đã trả lời đúng <strong>{score}/{questions.length}</strong> câu hỏi.
+            Số câu đúng: <strong>{score}/{questions.length}</strong>
+          </p>
+          <p className="result-stats">
+            Số câu sai: <strong>{wrongAnswers}</strong>
+          </p>
+          <p className="result-stats">
+            Tỷ lệ chính xác: <strong>{accuracy}%</strong>
           </p>
           <p className="result-stats">EXP nhận được trong lượt này: <strong>{xpEarned}</strong></p>
           {xpError && <p role="alert">{xpError}</p>}
           <div className="result-actions">
+            {!hasPassed && (
+              <button className="action-btn" onClick={handleRetry}>
+                Làm lại bài
+              </button>
+            )}
             <button className="action-btn" onClick={() => navigate('/dashboard')}>
               Quay lại lộ trình
             </button>
@@ -292,11 +355,21 @@ export default function QuizPage() {
   return (
     <div className="quiz-layout">
       <header className="quiz-header">
-        <button className="close-btn" onClick={() => navigate('/dashboard')} title="Thoát">✕</button>
+        <button
+          className="close-btn"
+          onClick={() => navigate('/dashboard')}
+          title="Thoát"
+          aria-label="Thoát khỏi bài học"
+        >
+          <AppIcon name="x" size={22} />
+        </button>
         <div className="progress-bar">
           <div className="progress-fill" style={{ width: `${progressPercent}%` }}></div>
         </div>
-        <div className="heart-count">❤️ 5</div>
+        <div className="heart-count" aria-label={`Còn ${hearts} lượt trả lời sai`}>
+          <AppIcon name="heart" size={19} /> {hearts}
+        </div>
+        <SoundToggle />
       </header>
 
       <main className="quiz-content">
@@ -357,9 +430,17 @@ export default function QuizPage() {
         <div className="footer-content">
           {isSubmitted ? (
             <div className="result-message">
-              {selectedOption === currentQuestion.correctAnswer 
-                ? '🎉 Tuyệt vời! Bạn đã chọn đúng.' 
-                : `❌ Sai rồi. Đáp án đúng là: ${currentQuestion.correctAnswer}`}
+              {selectedOption === currentQuestion.correctAnswer ? (
+                <>
+                  <AppIcon name="partyPopper" size={23} />
+                  <span>Tuyệt vời! Bạn đã chọn đúng.</span>
+                </>
+              ) : (
+                <>
+                  <AppIcon name="circleX" size={23} />
+                  <span>Sai rồi. Đáp án đúng là: {currentQuestion.correctAnswer}</span>
+                </>
+              )}
             </div>
           ) : (
             <div></div> 

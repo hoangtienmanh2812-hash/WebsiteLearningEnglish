@@ -10,6 +10,10 @@ export type AuthResponse = {
   isAdmin: boolean;
 };
 
+export type ResetPasswordVerification = {
+  resetToken: string;
+};
+
 type ApiError = {
   message?: string;
 };
@@ -22,6 +26,26 @@ export async function login(email: string, password: string): Promise<AuthRespon
 export async function register(fullName: string, email: string, password: string): Promise<AuthResponse> {
   const response = await axios.post<AuthResponse>(`${API_URL}/register`, { fullName, email, password });
   return response.data;
+}
+
+export async function requestPasswordReset(email: string): Promise<void> {
+  await axios.post(`${API_URL}/forgot-password`, { email });
+}
+
+export async function resendPasswordResetOtp(email: string): Promise<void> {
+  await axios.post(`${API_URL}/resend-otp`, { email });
+}
+
+export async function verifyPasswordResetOtp(
+  email: string,
+  otp: string,
+): Promise<ResetPasswordVerification> {
+  const response = await axios.post<ResetPasswordVerification>(`${API_URL}/verify-otp`, { email, otp });
+  return response.data;
+}
+
+export async function resetPassword(resetToken: string, newPassword: string): Promise<void> {
+  await axios.post(`${API_URL}/reset-password`, { resetToken, newPassword });
 }
 
 export function getAuthError(error: unknown): string {

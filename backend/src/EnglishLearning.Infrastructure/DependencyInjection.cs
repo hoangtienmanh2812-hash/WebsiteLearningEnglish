@@ -3,6 +3,10 @@ using EnglishLearning.Application.Features.Auth.Services;
 using EnglishLearning.Application.Features.Admin.Interfaces;
 using EnglishLearning.Application.Features.Courses.Interfaces;
 using EnglishLearning.Application.Features.Courses.Services;
+using EnglishLearning.Application.Features.Wordle.Interfaces;
+using EnglishLearning.Application.Features.Wordle.Services;
+using EnglishLearning.Application.Features.WordBlast.Interfaces;
+using EnglishLearning.Application.Features.WordBlast.Services;
 using EnglishLearning.Application.Interfaces;
 using EnglishLearning.Infrastructure.Authentication;
 using EnglishLearning.Infrastructure.Data;
@@ -31,11 +35,21 @@ namespace EnglishLearning.Infrastructure
             // Đăng ký Repositories & Services
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IAuthService, AuthService>();
+            services.AddMemoryCache();
+            services.AddSingleton<PasswordResetSynchronization>();
+            services.AddScoped<IPasswordResetService, PasswordResetService>();
+            services.AddScoped<IEmailService, GmailEmailService>();
             services.AddScoped<ISystemSettingsService, SystemSettingsService>();
             services.AddScoped<ICourseRepository, CourseRepository>();
             services.AddScoped<ICourseLessonRepository, CourseLessonRepository>();
             services.AddScoped<ICourseService, CourseService>();
             services.AddScoped<ICourseLessonService, CourseLessonService>();
+            services.AddScoped<IWordleRepository, WordleRepository>();
+            services.AddScoped<IWordleGameService, WordleGameService>();
+            services.AddSingleton<IWordleGameSessionStore, WordleGameSessionStore>();
+            services.AddScoped<IWordBlastGameService, WordBlastGameService>();
+            services.AddSingleton<IWordBlastSessionStore, WordBlastSessionStore>();
+            services.AddSingleton(TimeProvider.System);
             services.AddSingleton<IJwtProvider, JwtProvider>();
             // Gg drive
             services.AddScoped<GoogleDriveService>();

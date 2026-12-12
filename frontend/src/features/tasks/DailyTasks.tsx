@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
 import { SkeletonBlock } from '../../components/common/Skeleton';
+import AppIcon from '../../components/common/AppIcon';
 import { getAuthToken, getAuthUser } from '../auth/authStorage';
 import './dailyTasks.css';
 
@@ -14,6 +15,7 @@ interface Vocab {
 }
 
 interface DailyPackResponse {
+  dayNumber: number;
   title: string;
   vocabularies: Vocab[];
   learnedVocabIds?: number[];
@@ -33,6 +35,7 @@ export const DailyTasks = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showMeaning, setShowMeaning] = useState(false);
   const [dayNumber, setDayNumber] = useState(1);
+  const [dailyRefresh, setDailyRefresh] = useState(0);
   const [loading, setLoading] = useState(true);
   const [isSaving, setIsSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -40,6 +43,17 @@ export const DailyTasks = () => {
   const [completedLessonsToday, setCompletedLessonsToday] = useState<number | null>(null);
   const [lessonProgressError, setLessonProgressError] = useState<string | null>(null);
   const userId = getAuthUser()?.id;
+
+  useEffect(() => {
+    const now = new Date();
+    const nextUtcDay = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1);
+    const timeoutId = window.setTimeout(
+      () => setDailyRefresh((refresh) => refresh + 1),
+      nextUtcDay - now.getTime() + 100,
+    );
+
+    return () => window.clearTimeout(timeoutId);
+  }, [dailyRefresh]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -65,7 +79,7 @@ export const DailyTasks = () => {
 
     void fetchDailyLessonProgress();
     return () => controller.abort();
-  }, []);
+  }, [dailyRefresh]);
 
   useEffect(() => {
     async function fetchDailyPack() {
@@ -81,13 +95,18 @@ export const DailyTasks = () => {
 
       try {
         const response = await axios.get<DailyPackResponse>(
-          `http://localhost:5219/api/Gamification/daily-vocab-json/${userId}/${dayNumber}`,
+          `http://localhost:5219/api/Gamification/daily-vocab-json/${userId}`,
           { headers: authorizationHeaders() },
         );
-        if (!Array.isArray(response.data.vocabularies)) {
+        if (
+          !Number.isInteger(response.data.dayNumber)
+          || response.data.dayNumber <= 0
+          || !Array.isArray(response.data.vocabularies)
+        ) {
           throw new Error('Dữ liệu gói từ vựng không đúng định dạng.');
         }
 
+        setDayNumber(response.data.dayNumber);
         setTitle(response.data.title);
         setVocabs(response.data.vocabularies);
         setLearnedIds(response.data.learnedVocabIds ?? []);
@@ -103,7 +122,7 @@ export const DailyTasks = () => {
     }
 
     void fetchDailyPack();
-  }, [dayNumber, userId]);
+  }, [dailyRefresh, userId]);
 
   const handleMarkLearned = async (vocabId: number) => {
     if (!userId) {
@@ -143,7 +162,6 @@ export const DailyTasks = () => {
             <SkeletonBlock height="38px" width="min(340px, 70vw)" />
             <SkeletonBlock height="15px" width="min(390px, 80vw)" />
           </div>
-          <SkeletonBlock className="daily-skeleton__picker" height="48px" width="120px" />
         </header>
         <article className="daily-mission daily-mission--skeleton">
           <SkeletonBlock height="12px" width="95px" />
@@ -186,13 +204,7 @@ export const DailyTasks = () => {
           <h1 id="daily-tasks-title">Nhiệm vụ hàng ngày</h1>
           <p className="daily-tasks__subtitle">Hoàn thành bài học và học thêm từ mới mỗi ngày.</p>
         </div>
-        <label className="daily-tasks__day-picker">
-          <span>Gói học</span>
-          <select value={dayNumber} onChange={(event) => setDayNumber(Number(event.target.value))}>
-            <option value={1}>Ngày 1</option>
-            <option value={2}>Ngày 2</option>
-          </select>
-        </label>
+        <span className="daily-tasks__day-label">Ngày {dayNumber}</span>
       </header>
 
       <article
@@ -208,7 +220,7 @@ export const DailyTasks = () => {
               : completedLessonsToday === null
                 ? 'Đang tải...'
                 : isLessonTaskComplete
-                  ? '✓ Hoàn thành'
+                ? <><AppIcon name="check" size={15} /> Hoàn thành</>
                   : `${displayedLessonCount} / ${dailyLessonGoal} bài`}
           </span>
         </div>
@@ -228,7 +240,9 @@ export const DailyTasks = () => {
         {lessonProgressError ? (
           <p className="daily-tasks__inline-error" role="alert">{lessonProgressError}</p>
         ) : (
-          <Link className="daily-mission__link" to="/">Làm bài học ngay →</Link>
+          <Link className="daily-mission__link" to="/">
+            Làm bài học ngay <AppIcon name="arrowRight" size={16} />
+          </Link>
         )}
       </article>
 
@@ -253,7 +267,7 @@ export const DailyTasks = () => {
           <p className="daily-tasks__message daily-tasks__message--error" role="alert">Không tìm thấy từ vựng hiện tại.</p>
         ) : allWordsLearned ? (
           <div className="daily-word__complete" role="status">
-            <span aria-hidden="true">🎉</span>
+            <AppIcon name="partyPopper" size={34} />
             <h3>Hoàn thành gói từ vựng!</h3>
             <p>Bạn đã học hết từ mới trong gói này. Hãy quay lại sau để tiếp tục.</p>
           </div>
@@ -285,7 +299,7 @@ export const DailyTasks = () => {
                 disabled={currentIndex === 0 || isSaving}
                 onClick={() => { setCurrentIndex((index) => index - 1); setShowMeaning(false); }}
               >
-                ← Từ trước
+                <AppIcon name="arrowLeft" size={15} /> Từ trước
               </button>
               <button
                 className={`daily-word__complete-button${isCurrentLearned ? ' daily-word__complete-button--done' : ''}`}
@@ -293,7 +307,11 @@ export const DailyTasks = () => {
                 disabled={isCurrentLearned || isSaving}
                 onClick={() => void handleMarkLearned(currentVocab.id)}
               >
-                {isSaving ? 'Đang lưu...' : isCurrentLearned ? '✓ Đã hoàn thành' : `Đã thuộc từ này  ·  +${xpPerVocabulary ?? 0} EXP`}
+                {isSaving
+                  ? 'Đang lưu...'
+                  : isCurrentLearned
+                    ? <><AppIcon name="check" size={15} /> Đã hoàn thành</>
+                    : `Đã thuộc từ này  ·  +${xpPerVocabulary ?? 0} EXP`}
               </button>
               <button
                 className="daily-word__nav"
@@ -301,7 +319,7 @@ export const DailyTasks = () => {
                 disabled={currentIndex === vocabs.length - 1 || isSaving}
                 onClick={() => { setCurrentIndex((index) => index + 1); setShowMeaning(false); }}
               >
-                Từ tiếp →
+                Từ tiếp <AppIcon name="arrowRight" size={15} />
               </button>
             </div>
           </>

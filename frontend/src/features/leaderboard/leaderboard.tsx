@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import axios from 'axios';
 import { SkeletonBlock } from '../../components/common/Skeleton';
+import AppIcon from '../../components/common/AppIcon';
 import './leaderboard.css';
 
 interface LeaderboardUser {
@@ -11,9 +12,9 @@ interface LeaderboardUser {
 }
 
 const podiumPlaces = [
-  { rank: 2, modifier: 'second', medal: '🥈' },
-  { rank: 1, modifier: 'first', medal: '🥇' },
-  { rank: 3, modifier: 'third', medal: '🥉' },
+  { rank: 2, modifier: 'second' },
+  { rank: 1, modifier: 'first' },
+  { rank: 3, modifier: 'third' },
 ] as const;
 
 export const Leaderboard = () => {
@@ -53,7 +54,9 @@ export const Leaderboard = () => {
             Vinh danh những thành viên đang nỗ lực chinh phục tiếng Anh.
           </p>
         </div>
-        <span className="leaderboard__trophy" aria-hidden="true">🏆</span>
+        <span className="leaderboard__trophy" aria-hidden="true">
+          <AppIcon name="trophy" size={29} />
+        </span>
       </header>
 
       {error && <p className="leaderboard__message leaderboard__message--error" role="alert">{error}</p>}
@@ -109,11 +112,13 @@ export const Leaderboard = () => {
                 <h2 id="podium-title">Top học viên</h2>
                 <p>Tiếp tục giữ vững phong độ nhé!</p>
               </div>
-              <span className="leaderboard__sparkle" aria-hidden="true">✦</span>
+              <span className="leaderboard__sparkle" aria-hidden="true">
+                <AppIcon name="sparkles" size={23} />
+              </span>
             </div>
 
             <div className="podium">
-              {podiumPlaces.map(({ rank, modifier, medal }) => {
+              {podiumPlaces.map(({ rank, modifier }) => {
                 const user = users[rank - 1];
                 if (!user) return <div className="podium__place" key={rank} aria-hidden="true" />;
 
@@ -124,32 +129,23 @@ export const Leaderboard = () => {
                     {rank === 1 && (
                       <>
                         <span className="podium__firework podium__firework--one" aria-hidden="true">
-                          <svg viewBox="0 0 64 64">
-                            <path d="M32 5v12m0 30v12M5 32h12m30 0h12M13 13l9 9m20 20 9 9m0-38-9 9m-20 20-9 9M32 24v4m0 8v4m-8-8h4m8 0h4m-14-6 3 3m6 6 3 3m2-12-3 3m-6 6-3 3" />
-                          </svg>
+                          <AppIcon name="sparkles" size={52} />
                         </span>
                         <span className="podium__firework podium__firework--two" aria-hidden="true">
-                          <svg viewBox="0 0 64 64">
-                            <path d="M32 8v8m0 32v8M8 32h8m32 0h8M15 15l6 6m22 22 6 6m0-34-6 6M21 43l-6 6m11-17h12m-6-6v12" />
-                          </svg>
+                          <AppIcon name="sparkles" size={42} />
                         </span>
                         <span className="podium__firework podium__firework--three" aria-hidden="true">
-                          <svg viewBox="0 0 64 64">
-                            <path d="M32 6v10m0 32v10M6 32h10m32 0h10M14 14l7 7m22 22 7 7m0-36-7 7M21 43l-7 7m14-18h8m-4-4v8" />
-                          </svg>
+                          <AppIcon name="sparkles" size={32} />
                         </span>
                       </>
                     )}
-                    {rank === 1 ? (
-                      <span className="podium__medal podium__medal--trophy" aria-label="Cúp vô địch - Hạng 1">
-                        <svg viewBox="0 0 32 32" aria-hidden="true">
-                          <path d="M9 5h14v7a7 7 0 0 1-14 0V5Z" />
-                          <path d="M9 8H5v3a6 6 0 0 0 6 6m12-9h4v3a6 6 0 0 1-6 6m-5 1v6m-5 3h10m-8-3h6v3H13v-3Z" />
-                        </svg>
-                      </span>
-                    ) : (
-                      <span className="podium__medal" aria-label={`Hạng ${rank}`}>{medal}</span>
-                    )}
+                    <span className={`podium__medal podium__medal--${modifier}`}>
+                      <AppIcon
+                        name={rank === 1 ? 'trophy' : 'medal'}
+                        size={rank === 1 ? 34 : 27}
+                        title={`Hạng ${rank}`}
+                      />
+                    </span>
                     <div className="podium__avatar" aria-hidden="true">
                       {name.charAt(0).toUpperCase()}
                     </div>
@@ -171,7 +167,9 @@ export const Leaderboard = () => {
                 <h2 id="ranking-title">Bảng xếp hạng</h2>
                 <p>{users.length} học viên</p>
               </div>
-              <span className="ranking-card__icon" aria-hidden="true">📋</span>
+              <span className="ranking-card__icon" aria-hidden="true">
+                <AppIcon name="clipboardList" size={20} />
+              </span>
             </div>
 
             <div className="ranking-card__table-wrap">
@@ -189,7 +187,9 @@ export const Leaderboard = () => {
                     <tr key={user.id} className={index < 3 ? 'ranking-table__top-row' : undefined}>
                       <td>
                         <span className={`ranking-table__rank ${index < 3 ? `ranking-table__rank--${index + 1}` : ''}`}>
-                          {index < 3 ? ['🥇', '🥈', '🥉'][index] : index + 1}
+                          {index < 3 ? (
+                            <AppIcon name="medal" size={18} />
+                          ) : index + 1}
                         </span>
                       </td>
                       <td>
@@ -200,7 +200,11 @@ export const Leaderboard = () => {
                           <span className="ranking-table__name">{user.fullName?.trim() || 'Học viên'}</span>
                         </span>
                       </td>
-                      <td><span className="ranking-table__streak">🔥 {user.streakCount}</span></td>
+                      <td>
+                        <span className="ranking-table__streak">
+                          <AppIcon name="flame" size={15} /> {user.streakCount}
+                        </span>
+                      </td>
                       <td><strong className="ranking-table__exp">{user.exp.toLocaleString()}</strong></td>
                     </tr>
                   ))}
